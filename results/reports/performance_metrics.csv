@@ -1,0 +1,3 @@
+provider_model,total_runs,successful_runs,failed_runs,success_rate_pct,avg_latency_sec,median_latency_sec,min_latency_sec,max_latency_sec,p95_latency_sec
+Groq (qwen/qwen3.8-27b),27,26,1,96.3,8.597,1.431,0.632,66.663,32.202
+Ollama (writing-feedback:latest),10,10,0,100.0,76.254,78.085,63.429,100.747,100.747

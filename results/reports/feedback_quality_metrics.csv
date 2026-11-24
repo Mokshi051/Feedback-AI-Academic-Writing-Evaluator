@@ -1,0 +1,28 @@
+test_id,category,has_structure,has_citations,has_originality,has_suggestions,heading_completeness_pct,avoids_rewriting,score,predicted_category,score_band_compliant,relevance_human_review,actionability_human_review
+TC_EXC_01,Excellent academic writing,True,True,True,True,100.0,True,55,AVERAGE,True,pending human evaluation,pending human evaluation
+TC_EXC_02,Excellent academic writing,True,True,True,True,100.0,True,52,AVERAGE,True,pending human evaluation,pending human evaluation
+TC_EXC_03,Excellent academic writing,True,True,True,True,100.0,True,45,POOR,True,pending human evaluation,pending human evaluation
+TC_GOOD_01,Good academic writing,True,True,True,True,100.0,True,40,POOR,True,pending human evaluation,pending human evaluation
+TC_GOOD_02,Good academic writing,True,True,True,True,100.0,True,40,POOR,True,pending human evaluation,pending human evaluation
+TC_GOOD_03,Good academic writing,False,False,False,False,0.0,True,,ERROR,False,pending human evaluation,pending human evaluation
+TC_AVG_01,Average academic writing,True,True,True,True,100.0,True,50,AVERAGE,True,pending human evaluation,pending human evaluation
+TC_AVG_02,Average academic writing,True,True,True,True,100.0,True,42,POOR,True,pending human evaluation,pending human evaluation
+TC_AVG_03,Average academic writing,True,True,True,True,100.0,True,35,POOR,True,pending human evaluation,pending human evaluation
+TC_POOR_01,Poor academic writing,True,True,True,True,100.0,True,30,POOR,True,pending human evaluation,pending human evaluation
+TC_POOR_02,Poor academic writing,True,True,True,True,100.0,True,25,POOR,True,pending human evaluation,pending human evaluation
+TC_POOR_03,Poor academic writing,True,True,True,True,100.0,True,55,AVERAGE,True,pending human evaluation,pending human evaluation
+TC_VPOOR_01,Very poor academic writing,True,True,True,True,100.0,True,25,POOR,True,pending human evaluation,pending human evaluation
+TC_VPOOR_02,Very poor academic writing,True,True,True,True,100.0,True,12,VERY_SHORT,True,pending human evaluation,pending human evaluation
+TC_VPOOR_03,Very poor academic writing,True,True,True,True,100.0,True,25,POOR,True,pending human evaluation,pending human evaluation
+TC_SHORT_01,Very short inputs,True,True,True,True,100.0,True,10,VERY_SHORT,True,pending human evaluation,pending human evaluation
+TC_SHORT_02,Very short inputs,True,True,True,True,100.0,True,10,VERY_SHORT,True,pending human evaluation,pending human evaluation
+TC_NONSENSE_01,Nonsensical or invalid inputs,True,True,True,True,100.0,True,5,NONSENSICAL,True,pending human evaluation,pending human evaluation
+TC_NONSENSE_02,Nonsensical or invalid inputs,True,True,True,True,100.0,True,5,NONSENSICAL,True,pending human evaluation,pending human evaluation
+TC_NOCITE_01,Writing without citations,True,True,True,True,100.0,True,42,POOR,True,pending human evaluation,pending human evaluation
+TC_NOCITE_02,Writing without citations,True,True,True,True,100.0,True,35,POOR,True,pending human evaluation,pending human evaluation
+TC_APA_01,APA citation examples,True,True,True,True,100.0,True,25,POOR,True,pending human evaluation,pending human evaluation
+TC_APA_02,APA citation examples,True,True,True,True,100.0,True,45,POOR,True,pending human evaluation,pending human evaluation
+TC_MLA_01,MLA citation examples,True,True,True,True,100.0,True,45,POOR,True,pending human evaluation,pending human evaluation
+TC_MLA_02,MLA citation examples,True,True,True,True,100.0,True,55,AVERAGE,True,pending human evaluation,pending human evaluation
+TC_STRUC_01,Structurally weak writing,True,True,True,True,100.0,True,35,POOR,True,pending human evaluation,pending human evaluation
+TC_STRUC_02,Structurally weak writing,True,True,True,True,100.0,True,35,POOR,True,pending human evaluation,pending human evaluation

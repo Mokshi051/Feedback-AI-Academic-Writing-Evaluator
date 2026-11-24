@@ -176,6 +176,11 @@ writing-feedback-assistant/
 ├── requirements.txt                  # Python dependencies
 ├── server.py                         # FastAPI backend server with dual-engine routing
 ├── style.css                         # Application styling and responsive UI
+├── docs/                             # Extended project documentation
+│   └── experimental_evaluation.md    # Comprehensive empirical benchmark report & analysis
+├── results/                          # Experimental artifacts and outputs
+│   ├── figures/                      # Seven high-resolution evaluation figures (300 DPI)
+│   └── reports/                      # Evaluation datasets (CSV) and summary reports
 ├── screenshots/                      # Verified UI evaluation screenshots
 │   ├── 01_landing_page.png
 │   ├── 02_academic_writing_evaluation.png
@@ -296,6 +301,9 @@ To enable the "Local (fine-tuned)" option in the UI:
 ---
 
 ## Experimental Evaluation Summary
+
+> 📊 **Detailed Empirical Report & Visualizations:**  
+> For the complete 27-test empirical benchmark methodology, paired cloud vs. local latency profiles, and all seven high-resolution evaluation figures, see the dedicated [Experimental Evaluation Report](docs/experimental_evaluation.md). Raw CSV datasets and figures are cataloged under [`results/`](results/).
 
 An empirical evaluation was conducted using a synthetic benchmark dataset of **27 test cases** across 11 distinct academic writing quality categories (ranging from published-grade excerpts to nonsensical word sequences).
 

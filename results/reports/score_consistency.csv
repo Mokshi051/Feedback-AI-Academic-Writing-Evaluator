@@ -1,0 +1,6 @@
+test_id,category,run_1_score,run_2_score,run_3_score,run_4_score,run_5_score,mean_score,std_dev,min_score,max_score,score_range,quality_category_consistent
+TC_EXC_01,Excellent academic writing,55,55,55,55,55,55.0,0.0,55,55,0,True
+TC_GOOD_01,Good academic writing,40,40,40,40,40,40.0,0.0,40,40,0,True
+TC_AVG_01,Average academic writing,45,50,50,50,,48.75,2.17,45,50,5,False
+TC_POOR_01,Poor academic writing,30,30,30,30,30,30.0,0.0,30,30,0,True
+TC_SHORT_01,Very short inputs,10,10,10,10,,10.0,0.0,10,10,0,False

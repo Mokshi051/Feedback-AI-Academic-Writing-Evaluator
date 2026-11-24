@@ -1,0 +1,28 @@
+test_id,input_category,word_count,model_groq,groq_status,groq_latency_sec,groq_score,groq_pred_category,groq_structure_score,groq_citations_score,groq_originality_score,groq_error,model_ollama,ollama_status,ollama_latency_sec,ollama_score,ollama_pred_category,ollama_structure_score,ollama_citations_score,ollama_originality_score,ollama_error
+TC_EXC_01,Excellent academic writing,109,qwen/qwen3.8-27b,SUCCESS,1.663,55,AVERAGE,45,70,55,,writing-feedback,SUCCESS,100.747,71,GOOD,82,80,60,
+TC_EXC_02,Excellent academic writing,100,qwen/qwen3.8-27b,SUCCESS,1.393,52,AVERAGE,45,60,55,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_EXC_03,Excellent academic writing,79,qwen/qwen3.8-27b,SUCCESS,1.291,45,POOR,45,85,30,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_GOOD_01,Good academic writing,81,qwen/qwen3.8-27b,SUCCESS,66.663,40,POOR,45,30,40,,writing-feedback,SUCCESS,77.728,75,GOOD,80,70,60,
+TC_GOOD_02,Good academic writing,74,qwen/qwen3.8-27b,SUCCESS,1.903,40,POOR,45,30,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_GOOD_03,Good academic writing,68,qwen/qwen3.8-27b,FAILED,39.265,,ERROR,,,,"Error code: 503 - {'error': {'message': 'qwen/qwen3.8-27b is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.', 'type': 'internal_server_error'}}",N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_AVG_01,Average academic writing,93,qwen/qwen3.8-27b,SUCCESS,1.308,50,AVERAGE,55,0,45,,writing-feedback,SUCCESS,80.099,20,VERY_SHORT,20,0,20,
+TC_AVG_02,Average academic writing,84,qwen/qwen3.8-27b,SUCCESS,1.115,42,POOR,45,0,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_AVG_03,Average academic writing,63,qwen/qwen3.8-27b,SUCCESS,1.111,35,POOR,45,0,30,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_POOR_01,Poor academic writing,72,qwen/qwen3.8-27b,SUCCESS,22.132,30,POOR,35,0,25,,writing-feedback,SUCCESS,68.247,15,VERY_SHORT,20,0,10,
+TC_POOR_02,Poor academic writing,55,qwen/qwen3.8-27b,SUCCESS,2.524,25,POOR,20,0,15,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_POOR_03,Poor academic writing,60,qwen/qwen3.8-27b,SUCCESS,2.167,55,AVERAGE,55,0,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_VPOOR_01,Very poor academic writing,38,qwen/qwen3.8-27b,SUCCESS,32.202,25,POOR,20,0,15,,writing-feedback,SUCCESS,81.33,15,VERY_SHORT,20,0,10,
+TC_VPOOR_02,Very poor academic writing,39,qwen/qwen3.8-27b,SUCCESS,1.468,12,VERY_SHORT,15,0,10,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_VPOOR_03,Very poor academic writing,30,qwen/qwen3.8-27b,SUCCESS,1.089,25,POOR,20,0,15,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_SHORT_01,Very short inputs,9,qwen/qwen3.8-27b,SUCCESS,22.325,10,VERY_SHORT,10,0,15,,writing-feedback,SUCCESS,63.429,30,POOR,20,0,10,
+TC_SHORT_02,Very short inputs,10,qwen/qwen3.8-27b,SUCCESS,1.586,10,VERY_SHORT,10,0,10,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_NONSENSE_01,Nonsensical or invalid inputs,14,qwen/qwen3.8-27b,SUCCESS,0.807,5,NONSENSICAL,5,0,5,,writing-feedback,SUCCESS,63.448,0,NONSENSICAL,0,0,0,
+TC_NONSENSE_02,Nonsensical or invalid inputs,17,qwen/qwen3.8-27b,SUCCESS,0.632,5,NONSENSICAL,0,0,0,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_NOCITE_01,Writing without citations,64,qwen/qwen3.8-27b,SUCCESS,0.995,42,POOR,45,0,40,,writing-feedback,SUCCESS,78.085,50,AVERAGE,60,0,40,
+TC_NOCITE_02,Writing without citations,58,qwen/qwen3.8-27b,SUCCESS,0.974,35,POOR,45,0,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_APA_01,APA citation examples,60,qwen/qwen3.8-27b,SUCCESS,1.315,25,POOR,20,85,30,,writing-feedback,SUCCESS,81.914,75,GOOD,60,80,70,
+TC_APA_02,APA citation examples,58,qwen/qwen3.8-27b,SUCCESS,1.431,45,POOR,45,80,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_MLA_01,MLA citation examples,58,qwen/qwen3.8-27b,SUCCESS,1.132,45,POOR,45,60,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_MLA_02,MLA citation examples,60,qwen/qwen3.8-27b,SUCCESS,31.867,55,AVERAGE,45,80,55,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
+TC_STRUC_01,Structurally weak writing,59,qwen/qwen3.8-27b,SUCCESS,21.218,35,POOR,35,0,40,,writing-feedback,SUCCESS,67.509,15,VERY_SHORT,20,0,10,
+TC_STRUC_02,Structurally weak writing,61,qwen/qwen3.8-27b,SUCCESS,1.211,35,POOR,35,0,40,,N/A,NOT_RUN,,,,,,,Ollama evaluated on 10 representative comparison cases per Phase 6 specification.
