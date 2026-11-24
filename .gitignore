@@ -1,0 +1,96 @@
+# =============================================================
+# Feedback AI — .gitignore
+# =============================================================
+
+# -------------------------------------------------------------
+# Environment variables and API keys  ← NEVER commit these
+# -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# -------------------------------------------------------------
+# Python cache
+# -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# -------------------------------------------------------------
+# Virtual environments
+# -------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# -------------------------------------------------------------
+# Large model files  ← too large for GitHub (>100 MB limit)
+# -------------------------------------------------------------
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Large generated tokenizer file (14.8 MB, regeneratable from base model)
+lora_adapter/tokenizer.json
+
+# Note: lora_adapter/ folder is NOT ignored entirely.
+# adapter_config.json, chat_template.jinja, tokenizer_config.json,
+# and lora_adapter/README.md WILL be committed.
+# Only the large binary weight/tokenizer files are excluded above
+# (adapter_model.safetensors, tokenizer.json).
+
+# -------------------------------------------------------------
+# Training outputs and checkpoints
+# -------------------------------------------------------------
+runs/
+outputs/
+checkpoints/
+wandb/
+
+# -------------------------------------------------------------
+# Logs and temporary files
+# -------------------------------------------------------------
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# -------------------------------------------------------------
+# IDE-specific files
+# -------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -------------------------------------------------------------
+# Node / JS (not used here, but good practice)
+# -------------------------------------------------------------
+node_modules/
+
+# =============================================================
+# Files intentionally NOT ignored (will be committed):
+# =============================================================
+# server.py                  — FastAPI backend
+# app.py                     — Document extraction / preprocessing
+# app.js                     — Frontend JavaScript
+# index.html                 — Frontend HTML
+# style.css                  — Frontend CSS
+# requirements.txt           — Python dependencies
+# README.md                  — Project documentation
+# Modelfile                  — Ollama model definition
+# dataset.jsonl              — Training dataset
+# 1_generate_dataset.py      — Dataset generation script
+# 2_train.py                 — LoRA fine-tuning script
+# 3_export_gguf.py           — GGUF export script
+# .env.example               — Credential template (safe)
+# lora_adapter/adapter_config.json      — LoRA config (small, safe)
+# lora_adapter/chat_template.jinja      — Chat template (small, safe)
+# lora_adapter/tokenizer_config.json    — Tokenizer config (small, safe)
+# lora_adapter/README.md                — Adapter documentation

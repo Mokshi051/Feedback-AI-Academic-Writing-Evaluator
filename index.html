@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Writing Feedback Assistant</title>
+    <!-- Google Fonts: Syne (display) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.3">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-main">Feedback<span class="logo-highlight">AI</span></span>
+                <span class="logo-sub">AI-Powered Writing Evaluator</span>
+            </div>
+            <div class="beta-badge">
+                <span class="sparkle">✦</span> Beta
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="ml-badge">
+                    <span class="sparkle">✦</span> Powered by Large Language Models
+                </div>
+                
+                <h1 class="hero-title">
+                    Write <span class="gradient-text">Smarter</span>,<br>Not Harder
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Your AI writing companion that evaluates structure, verifies citations, assesses originality, and offers smart suggestions.
+                </p>
+
+                <div class="feature-pills">
+                    <div class="pill">
+                        <span class="pill-icon">📝</span> Structure Check
+                    </div>
+                    <div class="pill">
+                        <span class="pill-icon">📚</span> Citations Verify
+                    </div>
+                    <div class="pill">
+                        <span class="pill-icon">💡</span> Suggestions
+                    </div>
+                </div>
+            </section>
+
+            <div class="workspace-grid">
+                <!-- Workspace Card (Input) -->
+                <section class="workspace-card card">
+                <h2 class="card-title">✍️ Draft Workspace</h2>
+                <p class="card-subtitle">Paste your draft or upload a document below</p>
+
+                <div class="input-group">
+                    <div class="input-header-row">
+                        <label for="draft-input" class="input-label">Academic Draft</label>
+                        <label for="file-upload" class="file-upload-label">
+                            <span>📂 Upload File (.txt, .pdf, .docx)</span>
+                            <input type="file" id="file-upload" accept=".txt,.md,.pdf,.docx" style="display: none;">
+                        </label>
+                    </div>
+                    <textarea id="draft-input" placeholder="Paste your essay, article, or thesis draft here (minimum 10 words)..." rows="10"></textarea>
+                    <div id="file-status" class="file-status hidden">
+                        <div class="file-status-header">
+                            <span class="file-status-icon">📄</span>
+                            <span id="file-status-name" class="file-status-name">essay.pdf</span>
+                            <button id="remove-file-btn" class="remove-file-btn">&times;</button>
+                        </div>
+                        <div id="image-thumbnails" class="image-thumbnails hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Live Word + Character Counter -->
+                <div id="text-counter" class="text-counter">0 words · 0 characters</div>
+
+                <!-- Options Panel -->
+                <div class="options-panel">
+                    <div class="options-panel-header">
+                        <span class="options-icon">⚙️</span>
+                        <span>Evaluation Settings</span>
+                    </div>
+
+                    <div class="options-grid">
+                        <!-- Citation Style Dropdown -->
+                        <div class="option-group">
+                            <label for="citation-style" class="option-label">📚 Citation Style</label>
+                            <select id="citation-style" class="option-select">
+                                <option value="auto">Auto-Detect</option>
+                                <option value="apa">APA 7th</option>
+                                <option value="mla">MLA 9th</option>
+                                <option value="chicago">Chicago</option>
+                                <option value="ieee">IEEE</option>
+                                <option value="harvard">Harvard</option>
+                            </select>
+                        </div>
+
+                        <!-- Strict Mode Toggle -->
+                        <div class="option-group">
+                            <label class="option-label">⚡ Strict Mode</label>
+                            <label class="toggle-switch" for="strict-mode">
+                                <input type="checkbox" id="strict-mode">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label-text" id="strict-mode-label">Off</span>
+                            </label>
+                        </div>
+
+                        <!-- Engine Toggle: Groq (cloud) vs local fine-tuned model -->
+                        <div class="option-group">
+                            <label for="engine-toggle" class="option-label">🖥️ Model</label>
+                            <select id="engine-toggle" class="option-select">
+                                <option value="groq">Groq (cloud)</option>
+                                <option value="local">Local (fine-tuned)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Rubric Input -->
+                    <div class="option-group option-group-full">
+                        <label for="rubric-input" class="option-label">📋 Custom Rubric <span class="optional-tag">(optional)</span></label>
+                        <textarea id="rubric-input" class="rubric-input" placeholder="Paste your grading rubric here, e.g. 'Thesis clarity: 20%, Evidence quality: 30%...'" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <span>Generate Feedback</span>
+                    <span class="arrow">→</span>
+                </button>
+
+                <div class="card-footer">
+                    <span class="footer-icon">🔒</span> Your data stays private. FeedbackAI evaluates drafts securely.
+                </div>
+            </section>
+
+            <!-- Results Card (Output - Hidden by default) -->
+            <section id="results-card" class="results-card card hidden">
+                <h2 class="card-title">📊 Evaluation Report</h2>
+                <p class="card-subtitle">Detailed feedback on your draft</p>
+                <div id="rubric-mode-badge" class="rubric-mode-badge hidden">
+                    <span>📋</span> Rubric Mode — feedback is based on your custom rubric only
+                </div>
+
+                <!-- Overall Score -->
+                <div class="score-container">
+                    <div class="score-label">🏆 Overall Score</div>
+                    <div class="score-progress-bar">
+                        <div id="score-fill" class="score-fill" style="width: 0%"></div>
+                    </div>
+                    <div id="score-text" class="score-value">0%</div>
+                </div>
+
+                <!-- Sub-Scores -->
+                <div id="sub-scores-row" class="sub-scores-row hidden">
+                    <div class="sub-score-item">
+                        <span class="sub-score-label">Structure</span>
+                        <span id="score-structure" class="sub-score-value">—</span>
+                    </div>
+                    <div class="sub-score-item">
+                        <span class="sub-score-label">Citations</span>
+                        <span id="score-citations" class="sub-score-value">—</span>
+                    </div>
+                    <div class="sub-score-item">
+                        <span class="sub-score-label">Originality</span>
+                        <span id="score-originality" class="sub-score-value">—</span>
+                    </div>
+                </div>
+
+                <!-- Feedback Content Tabs -->
+                <div class="feedback-tabs">
+                    <button class="tab-btn active" data-tab="all">🌐 All Feedback</button>
+                    <button class="tab-btn" data-tab="structure">🏗️ Structure</button>
+                    <button class="tab-btn" data-tab="citations">📚 Citations</button>
+                    <button class="tab-btn" data-tab="originality">💡 Originality</button>
+                    <button class="tab-btn" data-tab="suggestions">🎯 Suggestions</button>
+                </div>
+
+                <div class="feedback-display-wrapper">
+                    <!-- Loading state -->
+                    <div id="loading-indicator" class="loading-indicator hidden">
+                        <div class="premium-loader">
+                            <div class="loader-circle circle-1"></div>
+                            <div class="loader-circle circle-2"></div>
+                            <div class="loader-circle circle-3"></div>
+                            <div class="loader-sparkle">✦</div>
+                        </div>
+                        <p class="loading-text">Analyzing draft & generating feedback...</p>
+                    </div>
+
+                    <!-- Dynamic HTML output -->
+                    <div id="feedback-content" class="feedback-content">
+                        <!-- Content will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="back-btn" class="secondary-btn">
+                        <span>⬅ Back to Editor</span>
+                    </button>    
+                    <button id="download-btn" class="secondary-btn hidden">
+                        <span>⬇ Download Report</span>
+                    </button>    
+                </div>
+            </section>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js?v=1.3"></script>
+</body>
+</html>
