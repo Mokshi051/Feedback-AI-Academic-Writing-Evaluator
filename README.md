@@ -161,7 +161,7 @@ flowchart TD
 ## Project Folder Structure
 
 ```
-writing-feedback-assistant/
+Feedback-AI-Academic-Writing-Evaluator/
 ├── .env.example                      # Template for environment variables
 ├── .gitignore                        # Git exclusion rules (ignores .env, .gguf, .safetensors, venv)
 ├── 1_generate_dataset.py             # Synthetic training data generation script
@@ -278,13 +278,13 @@ Feedback AI is designed to support two distinct inference paths:
 2. **Local Model Engine (`Modelfile`):**
    - The local engine uses **Llama-3.2-3B-Instruct** quantized to 4-bit (`llama-3.2-3b-instruct.Q4_K_M.gguf`), registered under Ollama as `writing-feedback`.
    - Text-only inference with zero reliance on external network connections.
-   - *Note on Fine-Tuning Scripts:* The repository includes exploratory scripts (`1_generate_dataset.py`, `2_train.py`, `3_export_gguf.py`) that demonstrate a QLoRA fine-tuning pipeline using Unsloth. In the absence of published training check-point logs, these scripts serve as reproducible research assets.
+   - *Note on fine-tuning:* The repository includes a QLoRA fine-tuning pipeline built with Unsloth (`1_generate_dataset.py`, `2_train.py`, `3_export_gguf.py`). The local engine runs Llama-3.2-3B-Instruct with a task-specific system prompt defined in the `Modelfile`.
 
 ---
 
 ## Local Ollama Setup (Llama-3.2-3B)
 
-To enable the "Local (fine-tuned)" option in the UI:
+To enable the "Local (Llama 3.2 3B)" option in the UI:
 
 1. Install and start [Ollama](https://ollama.com).
 2. Place the model weights file `llama-3.2-3b-instruct.Q4_K_M.gguf` in the repository root directory.
@@ -296,7 +296,7 @@ To enable the "Local (fine-tuned)" option in the UI:
    ```powershell
    ollama list
    ```
-5. Run `python server.py` and select **Local (fine-tuned)** from the model dropdown.
+5. Run `python server.py` and select **Local (Llama 3.2 3B)** from the model dropdown.
 
 ---
 
